@@ -1,8 +1,468 @@
-<<html>
-	<head>
-		<title> Bienvenidos</title>
-	</head>
-	<body>
-		<<h1>Bienvenidos al curso de Git y GitHub</h1>
-	</body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇫🇷 Aprende Francés - Cuestionario Divertido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .score-board {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            color: #333;
+            text-align: center;
+            border: 3px solid #667eea;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .option-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            animation: pulse 0.5s ease;
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            animation: shake 0.5s ease;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feedback {
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 3px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 3px solid #dc3545;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: bold;
+            display: none;
+            margin: 20px auto 0;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn.show {
+            display: block;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .final-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .final-screen.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .final-score {
+            font-size: 3em;
+            color: #667eea;
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 5em;
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇫🇷 Aprende Francés</h1>
+        <p class="subtitle">¡Cuestionario de Vocabulario Divertido!</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="score-board">
+            <span>⭐ Puntuación: <span id="score">0</span> / <span id="total">10</span></span>
+        </div>
+
+        <div id="quizContainer" class="question-container">
+            <div class="question">
+                <span class="question-number">Pregunta <span id="questionNumber">1</span> de 10</span>
+                <div id="questionText"></div>
+            </div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <button id="nextBtn" class="next-btn">Siguiente Pregunta ➡️</button>
+        </div>
+
+        <div id="finalScreen" class="final-screen">
+            <div class="emoji" id="finalEmoji"></div>
+            <h2 id="finalMessage"></h2>
+            <div class="final-score">
+                <span id="finalScore"></span> / 10
+            </div>
+            <button class="restart-btn" onclick="restartQuiz()">🔄 Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "¿Cómo se dice 'GATO' en francés?",
+                options: ["Chien", "Chat", "Oiseau", "Poisson"],
+                correct: 1,
+                explanation: "¡Correcto! 🐱 Chat significa gato en francés"
+            },
+            {
+                question: "¿Cómo se dice 'PERRO' en francés?",
+                options: ["Chat", "Chien", "Lapin", "Cheval"],
+                correct: 1,
+                explanation: "¡Muy bien! 🐕 Chien significa perro en francés"
+            },
+            {
+                question: "¿Cómo se dice 'CASA' en francés?",
+                options: ["Maison", "Voiture", "École", "Jardin"],
+                correct: 0,
+                explanation: "¡Excelente! 🏠 Maison significa casa en francés"
+            },
+            {
+                question: "¿Cómo se dice 'MANZANA' en francés?",
+                options: ["Orange", "Banane", "Pomme", "Poire"],
+                correct: 2,
+                explanation: "¡Perfecto! 🍎 Pomme significa manzana en francés"
+            },
+            {
+                question: "¿Cómo se dice 'AGUA' en francés?",
+                options: ["Lait", "Jus", "Eau", "Café"],
+                correct: 2,
+                explanation: "¡Genial! 💧 Eau significa agua en francés"
+            },
+            {
+                question: "¿Cómo se dice 'LIBRO' en francés?",
+                options: ["Cahier", "Livre", "Stylo", "Crayon"],
+                correct: 1,
+                explanation: "¡Fantástico! 📚 Livre significa libro en francés"
+            },
+            {
+                question: "¿Cómo se dice 'SOL' en francés?",
+                options: ["Lune", "Étoile", "Soleil", "Nuage"],
+                correct: 2,
+                explanation: "¡Bravo! ☀️ Soleil significa sol en francés"
+            },
+            {
+                question: "¿Cómo se dice 'AMIGO' en francés?",
+                options: ["Ami", "Frère", "Père", "Oncle"],
+                correct: 0,
+                explanation: "¡Súper! 👫 Ami significa amigo en francés"
+            },
+            {
+                question: "¿Cómo se dice 'ESCUELA' en francés?",
+                options: ["Maison", "Magasin", "École", "Parc"],
+                correct: 2,
+                explanation: "¡Increíble! 🏫 École significa escuela en francés"
+            },
+            {
+                question: "¿Cómo se dice 'FLOR' en francés?",
+                options: ["Arbre", "Fleur", "Herbe", "Feuille"],
+                correct: 1,
+                explanation: "¡Maravilloso! 🌸 Fleur significa flor en francés"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQuestion];
+            
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('feedback').classList.remove('show');
+            document.getElementById('nextBtn').classList.remove('show');
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+
+            updateProgress();
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQuestion];
+            const buttons = document.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('feedback');
+            
+            buttons.forEach(btn => btn.disabled = true);
+            
+            if (selectedIndex === q.correct) {
+                score++;
+                buttons[selectedIndex].classList.add('correct');
+                feedback.className = 'feedback correct show';
+                feedback.textContent = q.explanation;
+                document.getElementById('score').textContent = score;
+            } else {
+                buttons[selectedIndex].classList.add('incorrect');
+                buttons[q.correct].classList.add('correct');
+                feedback.className = 'feedback incorrect show';
+                feedback.textContent = '❌ Incorrecto. ' + q.explanation;
+            }
+            
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showFinalScreen();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function showFinalScreen() {
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('finalScreen').classList.add('show');
+            document.getElementById('finalScore').textContent = score;
+            
+            let emoji, message;
+            const percentage = (score / questions.length) * 100;
+            
+            if (percentage === 100) {
+                emoji = '🏆';
+                message = '¡PERFECTO! ¡Eres un campeón del francés!';
+            } else if (percentage >= 80) {
+                emoji = '🌟';
+                message = '¡EXCELENTE! ¡Lo hiciste muy bien!';
+            } else if (percentage >= 60) {
+                emoji = '😊';
+                message = '¡MUY BIEN! ¡Sigue practicando!';
+            } else if (percentage >= 40) {
+                emoji = '💪';
+                message = '¡BUEN INTENTO! ¡Puedes mejorar!';
+            } else {
+                emoji = '📚';
+                message = '¡SIGUE PRACTICANDO! ¡Tú puedes!';
+            }
+            
+            document.getElementById('finalEmoji').textContent = emoji;
+            document.getElementById('finalMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('quizContainer').style.display = 'block';
+            document.getElementById('finalScreen').classList.remove('show');
+            loadQuestion();
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+
+        loadQuestion();
+    </script>
+</body>
 </html>
